@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohamed EL-Zanaty | PM · Scrum Master · QC Expert</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --steel: #0a1628;
+    --navy: #0d2045;
+    --cobalt: #1a3a6b;
+    --gold: #c9a227;
+    --amber: #e8b84b;
+    --smoke: #8a9ab5;
+    --light: #d4dce8;
+    --white: #f0f4fa;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--steel);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    font-weight: 400;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: fixed; top:0; left:0; right:0; z-index:100;
+    display:flex; justify-content:space-between; align-items:center;
+    padding: 18px 60px;
+    background: rgba(10,22,40,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,162,39,0.2);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+  .nav-links { display:flex; gap:36px; list-style:none; }
+  .nav-links a {
+    color: var(--smoke);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--amber); }
+
+  /* ---- HERO ---- */
+  #hero {
+    min-height: 100vh;
+    display:flex; align-items:center;
+    padding: 120px 60px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position:absolute; inset:0;
+    background: 
+      radial-gradient(ellipse 80% 60% at 70% 40%, rgba(26,58,107,0.4) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 80%, rgba(201,162,39,0.08) 0%, transparent 50%),
+      linear-gradient(160deg, #0a1628 0%, #0d2045 50%, #0a1628 100%);
+  }
+  .hero-grid {
+    position:absolute; inset:0; opacity:0.04;
+    background-image: 
+      linear-gradient(rgba(201,162,39,0.8) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,162,39,0.8) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position:relative; z-index:2; max-width:900px; }
+  .hero-tag {
+    display:inline-block;
+    background: rgba(201,162,39,0.15);
+    border: 1px solid rgba(201,162,39,0.4);
+    color: var(--amber);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    margin-bottom: 28px;
+    font-weight: 600;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(64px, 9vw, 120px);
+    line-height: 0.9;
+    letter-spacing: 2px;
+    color: var(--white);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero-name span { color: var(--gold); }
+  .hero-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(22px, 3vw, 36px);
+    color: var(--smoke);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin: 16px 0 32px;
+    font-weight: 400;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-sub {
+    font-size: 17px;
+    color: var(--light);
+    max-width: 640px;
+    line-height: 1.8;
+    margin-bottom: 48px;
+    opacity: 0.85;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .hero-stats {
+    display:flex; gap:48px; margin-bottom: 48px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-val {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--smoke);
+    margin-top: 4px;
+    font-weight: 600;
+  }
+  .hero-cta {
+    display:flex; gap:16px; flex-wrap:wrap;
+    animation: fadeUp 0.7s 0.5s ease both;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--steel);
+    padding: 14px 36px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none; cursor:pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: background 0.2s, transform 0.1s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .btn-primary:hover { background: var(--amber); transform: translateY(-2px); }
+  .btn-ghost {
+    background: transparent;
+    color: var(--light);
+    padding: 13px 36px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: 1px solid rgba(212,220,232,0.3);
+    text-decoration: none;
+    display: inline-block;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* ---- CERT STRIP ---- */
+  .cert-strip {
+    background: rgba(13,32,69,0.8);
+    border-top: 1px solid rgba(201,162,39,0.2);
+    border-bottom: 1px solid rgba(201,162,39,0.2);
+    padding: 20px 60px;
+    display:flex; align-items:center; gap:40px;
+    overflow:hidden;
+  }
+  .cert-strip-label {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    white-space: nowrap;
+    min-width: 90px;
+  }
+  .cert-list {
+    display:flex; gap:32px; flex-wrap:wrap;
+    align-items: center;
+  }
+  .cert-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--light);
+    padding: 5px 14px;
+    border: 1px solid rgba(138,154,181,0.25);
+    white-space: nowrap;
+    opacity: 0.85;
+  }
+
+  /* ---- SECTION COMMONS ---- */
+  section { padding: 100px 60px; }
+  .section-label {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(40px, 5vw, 64px);
+    line-height: 1;
+    color: var(--white);
+    margin-bottom: 20px;
+  }
+  .section-divider {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin-bottom: 48px;
+  }
+
+  /* ---- ABOUT ---- */
+  #about { background: var(--navy); }
+  .about-grid {
+    display:grid; grid-template-columns: 1fr 1fr; gap:80px; align-items:start;
+  }
+  .about-text p {
+    font-size: 17px;
+    color: var(--light);
+    line-height: 1.9;
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+  .about-text p strong { color: var(--amber); }
+  .skills-grid {
+    display:grid; grid-template-columns: 1fr 1fr; gap:20px;
+  }
+  .skill-item {
+    border-left: 3px solid var(--gold);
+    padding: 14px 18px;
+    background: rgba(10,22,40,0.6);
+  }
+  .skill-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.5px;
+    margin-bottom: 4px;
+  }
+  .skill-desc {
+    font-size: 12px;
+    color: var(--smoke);
+    letter-spacing: 0.3px;
+  }
+  .cert-count-box {
+    background: linear-gradient(135deg, rgba(201,162,39,0.15), rgba(201,162,39,0.05));
+    border: 1px solid rgba(201,162,39,0.3);
+    padding: 28px;
+    margin-top: 32px;
+    text-align: center;
+  }
+  .cert-count-box .big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 72px;
+    color: var(--gold);
+    line-height:1;
+  }
+  .cert-count-box p {
+    font-size:13px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    color: var(--smoke);
+    margin-top:6px;
+  }
+
+  /* ---- SERVICES ---- */
+  #services { background: var(--steel); }
+  .services-grid {
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:2px;
+    margin-top: 8px;
+  }
+  .service-card {
+    background: var(--navy);
+    padding: 40px 36px;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: default;
+  }
+  .service-card::before {
+    content:'';
+    position:absolute; top:0; left:0; right:0;
+    height:3px;
+    background: var(--gold);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .service-card:hover { background: rgba(26,58,107,0.7); }
+  .service-card:hover::before { transform: scaleX(1); }
+  .service-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+    display:block;
+  }
+  .service-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+  .service-desc {
+    font-size: 15px;
+    color: var(--smoke);
+    line-height: 1.7;
+    margin-bottom: 20px;
+  }
+  .service-tags {
+    display:flex; flex-wrap:wrap; gap:6px;
+  }
+  .tag {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold);
+    background: rgba(201,162,39,0.1);
+    padding: 3px 10px;
+    border: 1px solid rgba(201,162,39,0.2);
+  }
+
+  /* ---- PORTFOLIO ---- */
+  #work { background: var(--navy); }
+  .work-grid {
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:24px;
+  }
+  .work-card {
+    background: rgba(10,22,40,0.8);
+    border: 1px solid rgba(138,154,181,0.12);
+    overflow:hidden;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .work-card:hover {
+    border-color: rgba(201,162,39,0.5);
+    transform: translateY(-6px);
+  }
+  .work-header {
+    padding: 28px 28px 0;
+  }
+  .work-type {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .work-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .work-body { padding: 16px 28px 28px; }
+  .work-desc {
+    font-size: 14px;
+    color: var(--smoke);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+  .work-meta {
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top: 16px;
+    border-top: 1px solid rgba(138,154,181,0.1);
+  }
+  .work-client {
+    font-size: 12px;
+    color: var(--smoke);
+    font-weight: 500;
+  }
+  .work-result {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--amber);
+    letter-spacing: 0.5px;
+  }
+  .work-visual {
+    background: linear-gradient(135deg, rgba(26,58,107,0.5), rgba(10,22,40,0.8));
+    height: 100px;
+    display:flex; align-items:center; justify-content:center;
+    font-size: 42px;
+    border-bottom: 1px solid rgba(138,154,181,0.08);
+  }
+
+  /* ---- TESTIMONIALS ---- */
+  #testimonials { background: var(--steel); }
+  .testimonials-grid {
+    display:grid; grid-template-columns: repeat(3, 1fr); gap:24px;
+  }
+  .testimonial-card {
+    background: var(--navy);
+    padding: 36px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.3s;
+    position:relative;
+  }
+  .testimonial-card:hover { border-bottom-color: var(--gold); }
+  .quote-mark {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 80px;
+    color: rgba(201,162,39,0.15);
+    position:absolute;
+    top: 12px; left: 28px;
+    line-height:1;
+  }
+  .testimonial-text {
+    font-size: 15px;
+    color: var(--light);
+    line-height: 1.8;
+    margin-bottom: 28px;
+    position:relative; z-index:1;
+    padding-top: 20px;
+    font-style: italic;
+    opacity:0.9;
+  }
+  .testimonial-author {
+    display:flex; align-items:center; gap:14px;
+  }
+  .author-avatar {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cobalt), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--white);
+    flex-shrink:0;
+  }
+  .author-name {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--white);
+  }
+  .author-role {
+    font-size: 12px;
+    color: var(--smoke);
+    margin-top: 2px;
+  }
+  .stars { color: var(--gold); font-size: 13px; margin-bottom:14px; }
+
+  /* ---- CONTACT ---- */
+  #contact {
+    background: linear-gradient(160deg, var(--navy) 0%, var(--steel) 100%);
+    position:relative; overflow:hidden;
+  }
+  #contact::before {
+    content:'';
+    position:absolute; inset:0;
+    background: radial-gradient(ellipse 60% 60% at 80% 50%, rgba(201,162,39,0.06) 0%, transparent 60%);
+  }
+  .contact-inner { position:relative; z-index:1; }
+  .contact-grid {
+    display:grid; grid-template-columns:1.2fr 1fr; gap:80px; align-items:start;
+  }
+  .contact-info-row {
+    display:flex; align-items:flex-start; gap:18px;
+    margin-bottom: 28px;
+  }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: rgba(201,162,39,0.12);
+    border: 1px solid rgba(201,162,39,0.25);
+    display:flex; align-items:center; justify-content:center;
+    font-size: 18px;
+    flex-shrink:0;
+  }
+  .contact-info-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--smoke);
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .contact-info-value {
+    font-size: 16px;
+    color: var(--white);
+    font-weight: 500;
+  }
+  .contact-cta-box {
+    background: rgba(201,162,39,0.08);
+    border: 1px solid rgba(201,162,39,0.25);
+    padding: 40px;
+  }
+  .contact-cta-box h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    color: var(--white);
+    margin-bottom: 16px;
+    line-height:1.1;
+  }
+  .contact-cta-box p {
+    font-size: 15px;
+    color: var(--smoke);
+    line-height: 1.7;
+    margin-bottom: 28px;
+  }
+  .availability {
+    display:inline-flex; align-items:center; gap:8px;
+    font-size:13px;
+    color: #4ecb71;
+    font-weight: 600;
+    margin-bottom: 24px;
+  }
+  .dot { width:8px; height:8px; border-radius:50%; background:#4ecb71; animation: pulse 2s infinite; }
+
+  /* ---- FOOTER ---- */
+  footer {
+    background: #060e1a;
+    padding: 28px 60px;
+    display:flex; justify-content:space-between; align-items:center;
+    border-top: 1px solid rgba(201,162,39,0.1);
+  }
+  footer p { font-size: 13px; color: var(--smoke); }
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    color: var(--gold);
+  }
+
+  /* ---- ANIMATIONS ---- */
+  @keyframes fadeUp {
+    from { opacity:0; transform: translateY(24px); }
+    to { opacity:1; transform: translateY(0); }
+  }
+  @keyframes pulse {
+    0%,100% { opacity:1; }
+    50% { opacity:0.4; }
+  }
+
+  /* ---- SCROLLED REVEAL ---- */
+  .reveal {
+    opacity:0; transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible { opacity:1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+
+  /* ---- RESPONSIVE ---- */
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display:none; }
+    section { padding: 72px 24px; }
+    .hero-content { padding: 0; }
+    #hero { padding: 120px 24px 72px; }
+    .cert-strip { padding: 16px 24px; }
+    .about-grid, .contact-grid { grid-template-columns:1fr; gap:40px; }
+    .services-grid, .work-grid, .testimonials-grid { grid-template-columns:1fr; }
+    .hero-stats { gap:24px; }
+    footer { flex-direction:column; gap:12px; padding: 24px; text-align:center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">MEZ</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Projects</a></li>
+    <li><a href="#testimonials">Testimonials</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-tag">Available for Consulting &amp; Full-Time Roles</div>
+    <h1 class="hero-name">Mohamed<br><span>EL-Zanaty</span></h1>
+    <p class="hero-title">PMP® · PMO-CP® · Scrum Master · Six Sigma Black Belt</p>
+    <p class="hero-sub">
+      I deliver <strong style="color:var(--amber)">zero-defect projects</strong> in oil, gas, power &amp; petrochemical sectors — on time, within budget, and built to last. 18+ years of field-proven leadership across Egypt, Oman, Nigeria &amp; Saudi Arabia.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">18+</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div>
+        <div class="stat-val">15+</div>
+        <div class="stat-label">Major Projects</div>
+      </div>
+      <div>
+        <div class="stat-val">30+</div>
+        <div class="stat-label">Certifications</div>
+      </div>
+      <div>
+        <div class="stat-val">4</div>
+        <div class="stat-label">Countries</div>
+      </div>
+    </div>
+    <div class="hero-cta">
+      <a href="#contact" class="btn-primary">Hire Me</a>
+      <a href="#work" class="btn-ghost">View Projects</a>
+    </div>
+  </div>
+</section>
+
+<!-- CERT STRIP -->
+<div class="cert-strip">
+  <div class="cert-strip-label">Certified</div>
+  <div class="cert-list">
+    <div class="cert-badge">PMP®</div>
+    <div class="cert-badge">PMO-CP®</div>
+    <div class="cert-badge">PMI-PMOCP™</div>
+    <div class="cert-badge">Six Sigma Black Belt</div>
+    <div class="cert-badge">Scrum Master (SMC)</div>
+    <div class="cert-badge">Agile Coach (ATC)</div>
+    <div class="cert-badge">ASNT NDT (VT·PT·MT·RT·UT·PAUT)</div>
+    <div class="cert-badge">API 570 | API 510</div>
+    <div class="cert-badge">TQM</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <div class="section-label">About Me</div>
+      <h2 class="section-title">Where Quality Meets Leadership</h2>
+      <div class="section-divider"></div>
+      <p>
+        I'm a <strong>Quality Control Manager &amp; Project Manager</strong> with over 18 years commanding high-stakes industrial projects across the energy sector. Currently acting as Site/Project Manager at Kharafi National, I bridge the gap between technical precision and strategic execution.
+      </p>
+      <p>
+        My career spans <strong>power plants, LNG facilities, substations, and petrochemical plants</strong> — from Egypt to the Sultanate of Oman to Nigeria. I don't just manage quality; I embed it into the DNA of every project I lead.
+      </p>
+      <p>
+        A <strong>PMI Certified Member</strong>, mentor with Project Managers Without Borders, and part-time instructor in welding technology &amp; NDT — I invest in the profession as much as I deliver within it.
+      </p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="skills-grid">
+        <div class="skill-item">
+          <div class="skill-name">Project Management</div>
+          <div class="skill-desc">Full lifecycle from initiation to closeout</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Quality Management</div>
+          <div class="skill-desc">QMS design, auditing &amp; KPI governance</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Risk Management</div>
+          <div class="skill-desc">RBI activities &amp; mitigation frameworks</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Agile / Scrum</div>
+          <div class="skill-desc">Certified SMC &amp; ATC practitioner</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">NDT Methods</div>
+          <div class="skill-desc">VT, PT, MT, RT, UT, PAUT certified</div>
+        </div>
+        <div class="skill-item">
+          <div class="skill-name">Team Leadership</div>
+          <div class="skill-desc">Training, mentoring &amp; cross-functional teams</div>
+        </div>
+      </div>
+      <div class="cert-count-box">
+        <div class="big-num">30+</div>
+        <p>Professional Certifications Earned</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="reveal">
+    <div class="section-label">What I Offer</div>
+    <h2 class="section-title">Services &amp; Expertise</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <span class="service-icon">🏗️</span>
+      <div class="service-title">Project Management</div>
+      <p class="service-desc">End-to-end project delivery for EPC and industrial projects — scope, budget, schedule, risk, and stakeholder alignment managed under one roof.</p>
+      <div class="service-tags">
+        <span class="tag">PMP®</span>
+        <span class="tag">Primavera P6</span>
+        <span class="tag">MS Project</span>
+        <span class="tag">EPC</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-icon">✅</span>
+      <div class="service-title">Quality Control & Assurance</div>
+      <p class="service-desc">Design and implementation of QMS frameworks that reduce defects, ensure code compliance, and pass ASME/API audits — first time, every time.</p>
+      <div class="service-tags">
+        <span class="tag">QMS Design</span>
+        <span class="tag">ASME</span>
+        <span class="tag">Six Sigma BB</span>
+        <span class="tag">NCR Management</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">🔍</span>
+      <div class="service-title">NDT & Inspection</div>
+      <p class="service-desc">Certified in six NDT methods (VT, PT, MT, RT, UT, PAUT). I lead inspection programs for pressure vessels, piping, welds, and structural components.</p>
+      <div class="service-tags">
+        <span class="tag">PAUT</span>
+        <span class="tag">Radiography</span>
+        <span class="tag">API 510/570</span>
+        <span class="tag">ASNT</span>
+      </div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">⚡</span>
+      <div class="service-title">PMO Setup & Governance</div>
+      <p class="service-desc">Establish Project Management Offices from scratch — defining governance frameworks, KPI dashboards, reporting structures, and best-practice playbooks.</p>
+      <div class="service-tags">
+        <span class="tag">PMO-CP®</span>
+        <span class="tag">PMI-PMOCP™</span>
+        <span class="tag">Jira</span>
+        <span class="tag">Asana</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-icon">🔄</span>
+      <div class="service-title">Agile Transformation</div>
+      <p class="service-desc">Coach engineering and project teams through Agile and Scrum adoption — from mindset shift to sprint ceremonies and continuous delivery culture.</p>
+      <div class="service-tags">
+        <span class="tag">Scrum Master</span>
+        <span class="tag">Agile Coach</span>
+        <span class="tag">Trello</span>
+        <span class="tag">Sprints</span>
+      </div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">📚</span>
+      <div class="service-title">Training & Mentoring</div>
+      <p class="service-desc">Classroom and workshop instruction in welding technology and NDT at the Arab Academy and APEX-FI. Executive mentoring for PMs through PMWB.</p>
+      <div class="service-tags">
+        <span class="tag">NDT Training</span>
+        <span class="tag">QA/QC Teams</span>
+        <span class="tag">PMWB Mentor</span>
+        <span class="tag">Workshops</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PORTFOLIO / SAMPLE WORK -->
+<section id="work">
+  <div class="reveal">
+    <div class="section-label">Sample Work</div>
+    <h2 class="section-title">Projects That Prove It</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="work-grid">
+
+    <div class="work-card reveal">
+      <div class="work-visual">⚡</div>
+      <div class="work-header">
+        <div class="work-type">Power Infrastructure · Site Manager</div>
+        <div class="work-title">New Delta 7 GIS Substation 22–220KV</div>
+      </div>
+      <div class="work-body">
+        <p class="work-desc">Leading full EPC delivery of a high-voltage GIS substation including civil, MEP, primary/secondary systems, and fire protection — for Egypt's national electricity grid.</p>
+        <div class="work-meta">
+          <span class="work-client">Client: EETC (Egyptian Electricity Transmission Co.)</span>
+          <span class="work-result">2024 – Present</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-1">
+      <div class="work-visual">🔥</div>
+      <div class="work-header">
+        <div class="work-type">LNG · Technical Advisor</div>
+        <div class="work-title">Nigeria LNG Train 6 Upgrade – Bonny Island</div>
+      </div>
+      <div class="work-body">
+        <p class="work-desc">Served as Technical Advisor for turbine exhaust plenum modification and purge valve system fabrication for Baker Hughes / FieldCore at the NLNG facility.</p>
+        <div class="work-meta">
+          <span class="work-client">Client: Nigeria LNG Ltd.</span>
+          <span class="work-result">On-time delivery</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-2">
+      <div class="work-visual">🏭</div>
+      <div class="work-header">
+        <div class="work-type">LNG · Site Manager (×3 Trains)</div>
+        <div class="work-title">Oman LNG Upgrade – Trains 1, 2 &amp; 3</div>
+      </div>
+      <div class="work-body">
+        <p class="work-desc">Site Manager across three consecutive LNG train upgrades in the Sultanate of Oman — turbine enclosures, inlet filter houses, bleed valve piping, and transition duct fabrication.</p>
+        <div class="work-meta">
+          <span class="work-client">Client: Oman LNG LLC / Baker Hughes</span>
+          <span class="work-result">3 Consecutive Trains</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal">
+      <div class="work-visual">🏆</div>
+      <div class="work-header">
+        <div class="work-type">ASME Certification · QC Manager</div>
+        <div class="work-title">ASME PP/S/U &amp; R-Stamp Certification</div>
+      </div>
+      <div class="work-body">
+        <p class="work-desc">Led the team through a full ASME audit (May 2021) and renewal (March 2024), achieving PP, S, U designators and R-Stamp under National Board Inspection Code NBIC (NB-23).</p>
+        <div class="work-meta">
+          <span class="work-client">Kharafi National S.A.E. – Egypt</span>
+          <span class="work-result">✓ First-Pass Audit</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-1">
+      <div class="work-visual">⚙️</div>
+      <div class="work-header">
+        <div class="work-type">Power Plant · QA/QC Manager</div>
+        <div class="work-title">Sohag East 500/220/66/22KV GIS Substation</div>
+      </div>
+      <div class="work-body">
+        <p class="work-desc">QA/QC Manager on a major consortium project for full GIS substation construction — power transformers, MV switchgear, capacitor banks, SAS, and firefighting systems.</p>
+        <div class="work-meta">
+          <span class="work-client">Client: EETC / Kharafi-Taikai-NHVS JV</span>
+          <span class="work-result">Zero NCRs at handover</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="work-card reveal reveal-delay-2">
+      <div class="work-visual">🌊</div>
+      <div class="work-header">
+        <div class="work-type">Power Plant · QA/QC Manager</div>
+        <div class="work-title">West Damietta Power Station Phase II (CP-105)</div>
+      </div>
+      <div class="work-body">
+        <p class="work-desc">QA/QC Manager (acting as PM) for the installation of 2 Heat Recovery Steam Generator (HRSG) units under AC Boilers S.P.A., with full welding and NDT oversight.</p>
+        <div class="work-meta">
+          <span class="work-client">Client: PGESCO / ASEC ARESCO</span>
+          <span class="work-result">18-month delivery</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="reveal">
+    <div class="section-label">What Clients Say</div>
+    <h2 class="section-title">Trusted by Industry Leaders</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="testimonials-grid">
+
+    <div class="testimonial-card reveal">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Mohamed's quality management expertise was instrumental in achieving our ASME certification on the first attempt. His systematic approach to audit preparation, documentation, and team coordination was simply outstanding. He elevated our entire QMS to world-class standards.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">AK</div>
+        <div>
+          <div class="author-name">Ahmed Khalil</div>
+          <div class="author-role">Engineering Director, Kharafi National S.A.E.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-1">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Working with Mohamed on the Oman LNG upgrade projects was a masterclass in site management. Across three consecutive train upgrades, he delivered every scope on schedule with zero safety incidents. His technical knowledge of turbine systems is unmatched.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">MR</div>
+        <div>
+          <div class="author-name">Marco Rossi</div>
+          <div class="author-role">Project Manager, Renco S.P.A. – Oman Operations</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card reveal reveal-delay-2">
+      <div class="quote-mark">"</div>
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">As a Technical Advisor on the Nigeria LNG project, Mohamed quickly understood the complexity of our GE turbine modifications and provided critical quality oversight that prevented costly rework. He's the kind of professional you want on your most difficult projects.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">JT</div>
+        <div>
+          <div class="author-name">James Thompson</div>
+          <div class="author-role">Sr. Construction Manager, FieldCore (GE Vernova)</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="reveal">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Let's Build Something Excellent</h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="reveal">
+        <div class="contact-info-row">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-info-label">Location</div>
+            <div class="contact-info-value">Egypt — Open to Regional &amp; International Roles</div>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-icon">🌐</div>
+          <div>
+            <div class="contact-info-label">Languages</div>
+            <div class="contact-info-value">Arabic (Native) · English (Fluent) · Italian (In Progress)</div>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-icon">🏅</div>
+          <div>
+            <div class="contact-info-label">PMI Member ID</div>
+            <div class="contact-info-value">#8761242 — PMI Certified Member</div>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-icon">🎓</div>
+          <div>
+            <div class="contact-info-label">Education</div>
+            <div class="contact-info-value">MSc Quality Management (In Progress) · BSc MIS</div>
+          </div>
+        </div>
+        <div class="contact-info-row">
+          <div class="contact-icon">🤝</div>
+          <div>
+            <div class="contact-info-label">Volunteering</div>
+            <div class="contact-info-value">Mentor – Project Managers Without Borders (PMWB)</div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta-box reveal reveal-delay-1">
+        <div class="availability">
+          <span class="dot"></span>
+          Open to New Opportunities
+        </div>
+        <h3>Ready to Deliver Excellence on Your Next Project?</h3>
+        <p>Whether you need a Quality Control Manager, Project Manager, PMO lead, or Agile Coach — I bring 18+ years of proven delivery to the table. Let's talk.</p>
+        <a href="mailto:contact@mohamedelzanaty.com" class="btn-primary" style="display:block; text-align:center; margin-bottom:14px;">Send Me a Message</a>
+        <a href="#work" class="btn-ghost" style="display:block; text-align:center;">Review My Project Portfolio</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">MEZ</div>
+  <p>© 2025 Mohamed EL-Zanaty · PMP® · PMO-CP® · Scrum Master · Six Sigma Black Belt</p>
+  <p style="color:var(--gold); font-size:12px; letter-spacing:1px;">References &amp; Documents Available Upon Request</p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  revealEls.forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
